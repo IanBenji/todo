@@ -1,111 +1,194 @@
-# Full-Stack Todo Application
+# React Native Todo Application with Expo
 
-A modern, real-time todo application built with Next.js, TypeScript, Tailwind CSS, and Supabase.
+A complete mobile todo application built with React Native and Expo, featuring user authentication, role-based access control, and an admin approval system.
 
 ## Features
 
-- 🔐 User authentication and authorization
-- ✨ Real-time todo updates
-- 📱 Responsive design
-- 🎯 Task prioritization
-- 📅 Due date management
-- 🔄 Real-time synchronization
-- 🚀 High performance
-- 🛡️ Secure data handling
+### Authentication & Authorization
+- User signup and login with email and password
+- Role-based access control (Admin and Regular User)
+- Pending user approval system
+- Secure session management with AsyncStorage
+
+### Admin Features
+- View all pending user registrations
+- Approve or reject user accounts
+- Real-time pending user statistics
+- Admin-specific dashboard
+
+### User Features
+- Create, read, update, and delete personal todos
+- Mark todos as complete/incomplete
+- Todo statistics (total, completed, active)
+- Clean, intuitive mobile interface
+
+### Technical Features
+- Context API for state management
+- React Navigation for routing
+- AsyncStorage for data persistence
+- Form validation and error handling
+- Loading states and user feedback
+- Pull-to-refresh functionality
 
 ## Tech Stack
 
-### Frontend
-- [Next.js](https://nextjs.org/) - React framework
-- [TypeScript](https://www.typescriptlang.org/) - Type safety
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [Zustand](https://github.com/pmndrs/zustand) - State management
-- [React Hook Form](https://react-hook-form.com/) - Form handling
-- [Zod](https://github.com/colinhacks/zod) - Schema validation
-
-### Backend
-- [Supabase](https://supabase.com/) - Backend as a Service
-  - PostgreSQL database
-  - Authentication
-  - Real-time subscriptions
-  - Row Level Security
+- **React Native** - Mobile framework
+- **Expo** - Development platform
+- **TypeScript** - Type safety
+- **React Navigation** - Navigation library
+- **AsyncStorage** - Local data persistence
+- **Context API** - State management
 
 ## Prerequisites
 
 - Node.js 18.x or higher
 - npm or yarn
-- A Supabase account
+- Expo Go app (for testing on physical devices)
+- iOS Simulator or Android Emulator (optional)
 
-## Getting Started
+## Installation & Setup
 
-1. Clone the repository:
+1. **Clone the repository:**
 ```bash
-git clone <https://github.com/IanBenji/todo>
-cd todo-app
+git clone https://github.com/IanBenji/todo
+cd todo
 ```
 
-2. Install dependencies:
+2. **Install dependencies:**
 ```bash
 npm install
 ```
 
-3. Set up environment variables:
-Create a `.env.local` file in the root directory and add:
-```plaintext
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
-
-4. Start the development server:
+3. **Start the development server:**
 ```bash
-npm run dev
+npm start
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+4. **Run on your device or emulator:**
+   - **iOS Simulator:** Press `i` in the terminal
+   - **Android Emulator:** Press `a` in the terminal
+   - **Physical Device:** Scan the QR code with Expo Go app
 
 ## Project Structure
 
 ```
-todo-app/
-├── app/                   # Next.js app directory
-├── components/           # Reusable UI components
-├── utils/               # Helper functions and utilities
-├── types/               # TypeScript type definitions
-├── public/              # Static assets
-└── styles/              # Global styles
+todo/
+├── src/
+│   ├── contexts/
+│   │   └── AuthContext.tsx         # Authentication state management
+│   ├── screens/
+│   │   ├── LoginScreen.tsx         # Login interface
+│   │   ├── SignupScreen.tsx        # User registration
+│   │   ├── TodoListScreen.tsx      # Todo management for users
+│   │   └── AdminPanelScreen.tsx    # Admin user approval panel
+│   ├── utils/
+│   │   └── storage.ts              # AsyncStorage operations
+│   └── types/
+│       └── index.ts                # TypeScript type definitions
+├── assets/                         # Images and static files
+├── App.tsx                         # Main app component with navigation
+├── app.json                        # Expo configuration
+└── package.json                    # Dependencies
 ```
 
 ## Available Scripts
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run test` - Run tests (when implemented)
+- `npm start` - Start the Expo development server
+- `npm run android` - Run on Android emulator/device
+- `npm run ios` - Run on iOS simulator/device
+- `npm run web` - Run in web browser (limited functionality)
 
-## Database Schema
+## Usage Guide
 
-### Todos Table
-```sql
-create table todos (
-  id uuid default uuid_generate_v4() primary key,
-  user_id uuid references auth.users(id),
-  title text not null,
-  description text,
-  is_completed boolean default false,
-  due_date timestamptz,
-  priority text check (priority in ('low', 'medium', 'high')),
-  created_at timestamptz default now(),
-  updated_at timestamptz default now()
-);
+### For Regular Users:
+
+1. **Sign Up:**
+   - Open the app and tap "Sign up"
+   - Enter your email and password
+   - Select "User" as your role
+   - Submit and wait for admin approval
+
+2. **After Approval:**
+   - Login with your credentials
+   - Create todos using the + button
+   - Tap on a todo to mark it complete/incomplete
+   - Edit or delete todos using the action buttons
+
+### For Admins:
+
+1. **Sign Up:**
+   - Open the app and tap "Sign up"
+   - Enter your email and password
+   - Select "Admin" as your role
+   - Wait for another admin to approve (or approve yourself if you have access to the storage)
+
+2. **Manage Users:**
+   - Login to see the Admin Panel
+   - View all pending user registrations
+   - Approve or reject users
+   - Pull down to refresh the list
+
+## Data Storage
+
+The app uses AsyncStorage to persist data locally on the device:
+
+- **Users:** Stored with email, password (in production, use proper encryption), role, and status
+- **Todos:** Stored with title, description, completion status, and creation date
+- **Current User:** Active session information
+
+**Note:** In a production environment, you should:
+- Use a secure backend API
+- Implement proper password hashing
+- Use secure token-based authentication (JWT)
+- Add data encryption for sensitive information
+
+## Security Considerations
+
+This is a demonstration app. For production use, implement:
+
+1. **Backend API:** Replace AsyncStorage with a secure backend
+2. **Password Hashing:** Never store plain text passwords
+3. **Token Authentication:** Use JWT or OAuth
+4. **Data Encryption:** Encrypt sensitive data
+5. **HTTPS:** Always use secure connections
+6. **Input Sanitization:** Validate and sanitize all inputs
+7. **Rate Limiting:** Prevent abuse of authentication endpoints
+
+## Future Enhancements
+
+- [ ] Todo categories and tags
+- [ ] Due dates and reminders
+- [ ] Priority levels
+- [ ] Search and filter functionality
+- [ ] Dark mode support
+- [ ] Push notifications
+- [ ] Cloud sync with backend API
+- [ ] Biometric authentication
+- [ ] Shared todos between users
+- [ ] Export/import functionality
+
+## Troubleshooting
+
+### App won't start:
+```bash
+# Clear npm cache
+npm cache clean --force
+
+# Remove node_modules and reinstall
+rm -rf node_modules
+npm install
+
+# Clear Expo cache
+expo start -c
 ```
 
-## API Routes
+### Navigation issues:
+- Make sure all navigation dependencies are installed
+- Check that screens are properly imported in App.tsx
 
-- `GET /api/todos` - Get all todos
-- `POST /api/todos` - Create a new todo
-- `PUT /api/todos/:id` - Update a todo
-- `DELETE /api/todos/:id` - Delete a todo
+### Data not persisting:
+- Check AsyncStorage permissions
+- Verify storage operations in utils/storage.ts
 
 ## Contributing
 
@@ -117,10 +200,18 @@ create table todos (
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ## Acknowledgments
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Supabase Documentation](https://supabase.com/docs)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [React Native Documentation](https://reactnative.dev/docs/getting-started)
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Navigation Documentation](https://reactnavigation.org/docs/getting-started)
+- [AsyncStorage Documentation](https://react-native-async-storage.github.io/async-storage/)
+
+## Support
+
+For issues and questions:
+- Open an issue on GitHub
+- Check the [Expo documentation](https://docs.expo.dev/)
+- Visit [React Native community](https://reactnative.dev/community/overview)

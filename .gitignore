@@ -1,3 +1,29 @@
+# Expo
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+# macOS
+.DS_Store
+
+# Temporary files created by Metro to check the health of the file watcher
+.metro-health-check*
+
+# Environment
+.env
+.env.local
+
+# TypeScript
+*.tsbuildinfo
+
 # dependencies
 /node_modules
 /.pnp
@@ -5,10 +31,6 @@
 
 # testing
 /coverage
-
-# next.js
-/.next/
-/out/
 
 # production
 /build
@@ -29,24 +51,15 @@ yarn-error.log*
 .env.test
 .env.production
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
 # IDE specific files
 .idea
 .vscode
 *.swp
 *.swo
-.DS_Store
 *.sublime-workspace
 *.sublime-project
 
 # OS generated files
-.DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
@@ -57,9 +70,6 @@ Thumbs.db
 # Logs
 logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
 # Optional npm cache directory
 .npm
@@ -72,6 +82,3 @@ yarn-error.log*
 
 # Yarn Integrity file
 .yarn-integrity
-
-# Supabase
-**/supabase/.temp
